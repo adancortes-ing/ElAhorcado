@@ -1,13 +1,15 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.elahorcado.modelo;
 
-/**
- *
- * @author adanc
- */
 public class GlobalConfig {
-    
+
+    public static final int COLS = 100;
+    public static final int LINES = 25;
+    public static int ALTURAMENU;
+    public static boolean menuValido = false;
+
+    public static final String TITULO = "* * SALVA A TITO EL MONITO * *";
+    public static int indiceReal;
+    public static final int VIDAS = 7;
+    public static int ganados, perdidos, incognitas;
+
 }
