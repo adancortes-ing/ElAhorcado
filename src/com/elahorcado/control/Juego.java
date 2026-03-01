@@ -14,6 +14,7 @@ public class Juego {
 
         //Variables del juego
         int vidas = VIDAS;
+        ArrayList<String> corazones = new ArrayList<>();
         
         Palabras.datosPalabra palabraElegida = Palabras.generarPalabra(indiceReal);
         String palabraOculta = palabraElegida.palabraNueva();
@@ -35,10 +36,15 @@ public class Juego {
         }
 
         while (vidas > 0 && incognitas > 0) {
-            Animaciones.dibujarMonito(vidas);
-
-            Consola.imprimirTexto("oportunidades restantes: " + VERDE + vidas + RESET, 7, 5);
+            corazones.clear();
+            for(int i = 0; i < vidas; i++){
+                corazones.add("❤️");
+            }
+            
+            Consola.limpiarFila(7);
+            Consola.imprimirTexto("Oportunidades restantes: " + String.join(" ", corazones), 7, 5);
             Consola.imprimirTexto("Letras por descubrir: " + AMARILLO + incognitas + RESET + "    ", 9, 5);
+            Animaciones.dibujarMonito(vidas);
 
             String mjePista = (vidas < 3) ? "Pista: " + VERDE + pista + RESET : "Pista: ¡Aún no. Esfuerzate un poco!";
             Consola.imprimirTexto(mjePista, 22, 10);
