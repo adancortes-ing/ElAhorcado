@@ -8,8 +8,12 @@ public class GlobalConfig {
     public static boolean menuValido = false;
 
     public static final String TITULO = "* * SALVA A TITO EL MONITO * *";
-    public static int indiceReal;
     public static final int VIDAS = 7;
     public static int ganados, perdidos, incognitas;
+    
+    public static String palabraOculta;
+    public static String pista;
+
+    public static java.util.HashSet<String> historialGlobal = new java.util.HashSet<>();
 
 }

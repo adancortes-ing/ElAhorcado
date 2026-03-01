@@ -1,5 +1,7 @@
 package com.elahorcado;
 
+import com.elahorcado.vista.Menu;
+import com.elahorcado.modelo.GlobalConfig;
 import java.io.IOException;
 
 /**
@@ -10,8 +12,13 @@ import java.io.IOException;
  */
 public class Launcher {
 
-    public static void main(String[] args) throws IOException {
-        new ProcessBuilder("cmd", "/c", "title", "El Ahorcado v1.0-rc").inheritIO().start();
+    public static void main(String[] args) throws IOException, Exception {
+        new ProcessBuilder("cmd", "/c", "title", "El Ahorcado v1.0.0-stable").inheritIO().start();
+
+        do{
+        Menu.dibujarMenu();
+        Menu.elegirCategoria();
+        } while(!GlobalConfig.menuValido);
 
     }
 
