@@ -14,7 +14,11 @@ public class Juego {
 
         //Variables del juego
         int vidas = VIDAS;
-        palabraOculta = Palabras.generarPalabra(indiceReal);
+        
+        Palabras.datosPalabra palabraElegida = Palabras.generarPalabra(indiceReal);
+        String palabraOculta = palabraElegida.palabraNueva();
+        String pista = palabraElegida.pistaPalabra();
+        
         incognitas = palabraOculta.length();
         ArrayList<String> historialLetras = new ArrayList<>();
         char[] progreso = new char[palabraOculta.length()];
@@ -22,7 +26,7 @@ public class Juego {
         Consola.limpiar();
         Consola.recuadro(1, 100, 1, 25, BLANCO);
         Consola.recuadro(2, 98, 2, 5, AMARILLO);
-        Consola.encabezado(TITULO, 3);
+        Consola.encabezado(TITULOVENTANA, 3);
         Consola.encabezado(nombreCategoria, 4);
 
         //Logica principal para encontrar la palabra oculta
@@ -86,10 +90,7 @@ public class Juego {
 
         }
 
-        // Variables de control
-        String entrada;
-        char respuesta;
-
+        //Cargar animaciones dependiendo del resultado del juego
         if (incognitas == 0 && vidas > 0) {
             historialGlobal.add(palabraOculta);
             Animaciones.animacionVictoria(palabraOculta);

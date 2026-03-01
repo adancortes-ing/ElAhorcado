@@ -115,8 +115,7 @@ public class Animaciones {
         for (int i = 0; i < 10; i++) {
             String col = colores[i % colores.length];
 
-            // 1. Dibujamos a TITO CELEBRANDO (Fuera de la horca)
-            // Usamos \O/ para los brazos arriba
+            // 1. Dibujar a TITO CELEBRANDO (Fuera de la horca)
             posicionXY(45, 6);
             System.out.print(col + "     \\O/  " + RESET);
             posicionXY(45, 7);

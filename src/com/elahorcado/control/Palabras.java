@@ -6,10 +6,12 @@ import java.util.concurrent.ThreadLocalRandom;
 
 public class Palabras {
 
-    public  static String generarPalabra(int indiceReal) {
+    public record datosPalabra(String palabraNueva, String pistaPalabra) {}
+
+    public static datosPalabra generarPalabra(int indiceReal) {
         //Obtener categoria y generar palabra aleatoria
         int cantidadPalabras = DataBase.getTotalPalabras(indiceReal);
-        String palabraGenerada;
+        String palabraGenerada, pistaGenerada;
 
         //Filtro para evitar generar palabras repetidas que ya han sido encontradas
         int intentosBusqueda = 0;
@@ -18,7 +20,7 @@ public class Palabras {
 
             int numAzar = ThreadLocalRandom.current().nextInt(0, cantidadPalabras);
             palabraGenerada = DataBase.getPalabra(indiceReal, numAzar);
-            pista = DataBase.getPista(indiceReal, numAzar);
+            pistaGenerada = DataBase.getPista(indiceReal, numAzar);
 
             intentosBusqueda++;
 
@@ -29,7 +31,7 @@ public class Palabras {
 
         } while (historialGlobal.contains(palabraGenerada));
 
-        return palabraGenerada;
+        return new datosPalabra(palabraGenerada, pistaGenerada);
     }
 
 }
