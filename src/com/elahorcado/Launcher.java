@@ -4,6 +4,7 @@ import com.elahorcado.control.CMD;
 import com.elahorcado.control.Juego;
 import com.elahorcado.vista.Menu;
 import com.elahorcado.modelo.GlobalConfig;
+import com.elahorcado.vista.Welcome;
 import java.io.IOException;
 
 /**
@@ -16,6 +17,8 @@ public class Launcher {
 
     public static void main(String[] args) throws IOException, Exception {
         new ProcessBuilder("cmd", "/c", "title", GlobalConfig.TITULO + GlobalConfig.VERSION).inheritIO().start();
+        
+        Welcome.loadScreen();
         
         do {
             Menu.dibujarMenu();

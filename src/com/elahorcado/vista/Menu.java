@@ -26,7 +26,7 @@ public class Menu {
         Consola.imprimirTexto("║ DERROTAS: " + ROJO + GlobalConfig.perdidos + RESET, 11, 75);
 
         for (int i = 1; i <= DataBase.numCategorias(); i++) {
-            Consola.imprimirTexto("( " + i + " )" + DataBase.catNombre(i - 1), menuPosY, 3);
+            Consola.imprimirTexto("( " + i + " ) " + DataBase.catNombre(i - 1), menuPosY, 3);
             menuPosY++;
         }
         Consola.imprimirTexto("( " + (DataBase.numCategorias() + 1) + " ) SALIR DEL JUEGO", menuPosY + 1, 3);
@@ -95,7 +95,7 @@ public class Menu {
             break;
 
         } while (true);
-
+        
         if (respuesta == 'S') {
             salir = false;
         } else {

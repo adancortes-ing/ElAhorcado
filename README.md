@@ -14,7 +14,7 @@ En esta versión, el jugador debe adivinar palabras seleccionadas aleatoriamente
 
 ## ✨ Características de la v1.0
 
-* **Base de datos extensa:** Más de 500 palabras con sys respectivas pistas organizadas por categorías (Alimentos, Animales, Profesiones, etc.).
+* **Base de datos extensa:** Más de 500 palabras con sus respectivas pistas organizadas por categorías (Alimentos, Animales, Profesiones, etc.).
 
 * **Interfaz visual en consola:** Uso de marcos, colores y posicionamiento XY para una experiencia más allá del simple texto plano.
 
